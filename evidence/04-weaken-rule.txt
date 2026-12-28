@@ -1,0 +1,157 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (121.125459ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.624833ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (7.615417ms)
+✔ hai lịch liền kề đều được nhận (5.974959ms)
+✖ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (14.0405ms)
+✖ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (1.3645ms)
+✖ hủy lịch chỉ đổi trạng thái, không xóa dòng (0.866ms)
+✖ hủy lịch không tồn tại trả 404 (0.829375ms)
+✔ hai người khác nhau đặt hai phòng khác nhau cùng giờ vẫn thành công (122.824459ms)
+✖ cùng một người không được đặt hai phòng khác nhau chồng giờ (lệch giờ bắt đầu) (7.216583ms)
+✔ cùng một người đặt hai phòng khác nhau ở hai khung giờ liền kề vẫn thành công (7.666166ms)
+✔ cùng một người đặt phòng khác cùng giờ sau khi lịch cũ đã hủy vẫn thành công (14.431208ms)
+✖ đặt lặp hằng tuần bị vướng lịch cá nhân ở phòng khác: báo trùng tuần vướng và cho phép đặt tuần còn trống (8.099167ms)
+✖ đặt lặp hằng tuần trùng toàn bộ với lịch cá nhân ở phòng khác thì từ chối rõ lý do (2.411917ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 7
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 248.191334
+
+✖ failing tests:
+
+test at tests/booking-basics.test.js:33:1
+✖ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (14.0405ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:15433:13
+      at async api (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/support/app-server.js:42:22)
+      at async TestContext.<anonymous> (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/booking-basics.test.js:35:20)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:6933:26)
+        at Socket.emit (node:events:519:35)
+        at endReadableNT (node:internal/streams/readable:1701:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 59663, remoteAddress: '127.0.0.1', remotePort: 59657, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1751, bytesRead: 900 }
+    }
+  }
+
+test at tests/booking-basics.test.js:41:1
+✖ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (1.3645ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:15433:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async api (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/support/app-server.js:42:22)
+      at async TestContext.<anonymous> (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/booking-basics.test.js:42:20)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:59657
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 59657
+    }
+  }
+
+test at tests/booking-basics.test.js:47:1
+✖ hủy lịch chỉ đổi trạng thái, không xóa dòng (0.866ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:15433:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async api (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/support/app-server.js:42:22)
+      at async TestContext.<anonymous> (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/booking-basics.test.js:48:3)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:59657
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 59657
+    }
+  }
+
+test at tests/booking-basics.test.js:56:1
+✖ hủy lịch không tồn tại trả 404 (0.829375ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:15433:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Object.api (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/support/app-server.js:42:22)
+      at async TestContext.<anonymous> (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/booking-basics.test.js:57:20)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:59657
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 59657
+    }
+  }
+
+test at tests/one-room-per-person.test.js:18:1
+✖ cùng một người không được đặt hai phòng khác nhau chồng giờ (lệch giờ bắt đầu) (7.216583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/one-room-per-person.test.js:31:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests/one-room-per-person.test.js:72:1
+✖ đặt lặp hằng tuần bị vướng lịch cá nhân ở phòng khác: báo trùng tuần vướng và cho phép đặt tuần còn trống (8.099167ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:15433:13
+      at async api (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/support/app-server.js:42:22)
+      at async TestContext.<anonymous> (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/one-room-per-person.test.js:78:24)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:6933:26)
+        at Socket.emit (node:events:519:35)
+        at endReadableNT (node:internal/streams/readable:1701:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 59660, remoteAddress: '127.0.0.1', remotePort: 59656, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 2157, bytesRead: 2952 }
+    }
+  }
+
+test at tests/one-room-per-person.test.js:108:1
+✖ đặt lặp hằng tuần trùng toàn bộ với lịch cá nhân ở phòng khác thì từ chối rõ lý do (2.411917ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:15433:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async api (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/support/app-server.js:42:22)
+      at async TestContext.<anonymous> (file:///Users/khanhly/Downloads/homework-session-11-bank/CNTT3_AIDD_Session11_Ex07/tests/one-room-per-person.test.js:110:6)
+      at async Test.run (node:internal/test_runner/test:1088:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:59656
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 59656
+    }
+  }
